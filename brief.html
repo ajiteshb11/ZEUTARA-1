@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brief — {{ brief.company_name }} | Zeutara</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1B3A5C;
+      --blue:   #2E5F8A;
+      --accent: #3B82F6;
+      --green:  #10B981;
+      --text:   #1A1A2E;
+      --muted:  #64748B;
+      --border: #E2E8F0;
+      --bg:     #F8FAFC;
+      --white:  #FFFFFF;
+      --warm:   #FEF9F0;
+      --warm-border: #F59E0B;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--navy);
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    header .logo {
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      font-family: 'Arial', sans-serif;
+    }
+    header .sep { color: #334155; }
+    header .page-title {
+      color: #94A3B8;
+      font-family: 'Arial', sans-serif;
+      font-size: 13px;
+    }
+    header .actions { margin-left: auto; display: flex; gap: 10px; }
+    header .btn {
+      color: #94A3B8;
+      text-decoration: none;
+      font-family: 'Arial', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      cursor: pointer;
+      background: none;
+      transition: all .2s;
+      letter-spacing: 0.3px;
+    }
+    header .btn:hover { background: #334155; color: white; }
+    header .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    header .btn.primary:hover { background: #2563EB; }
+
+    /* ── Layout ── */
+    .page-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    /* ── Brief header block ── */
+    .brief-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      border-radius: 10px 10px 0 0;
+      padding: 40px 48px 36px;
+      color: white;
+    }
+    .brief-meta {
+      font-family: 'Arial', sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: #94A3B8;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .brief-company {
+      font-size: 38px;
+      font-weight: 400;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+    .brief-subtitle {
+      font-family: 'Arial', sans-serif;
+      font-size: 14px;
+      color: #BAD0E8;
+      margin-bottom: 28px;
+    }
+    .brief-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-family: 'Arial', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.2);
+      color: #BAD0E8;
+    }
+    .tag.signal {
+      background: rgba(59,130,246,.2);
+      border-color: rgba(59,130,246,.4);
+      color: #93C5FD;
+    }
+
+    /* ── Content card ── */
+    .content-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+    }
+
+    /* ── Sections ── */
+    .section {
+      padding: 36px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-child { border-bottom: none; }
+
+    .section-eyebrow {
+      font-family: 'Arial', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section h2 {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .section p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #374151;
+    }
+
+    /* ── Diagnosis box ── */
+    .diagnosis-box {
+      background: linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 20px 24px;
+    }
+    .diagnosis-box p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #1E40AF;
+    }
+
+    /* ── Insight box ── */
+    .insight-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 4px solid var(--green);
+      border-radius: 6px;
+      padding: 20px 24px;
+    }
+    .insight-box p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #166534;
+    }
+
+    /* ── Questions ── */
+    .questions-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .questions-list li {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .q-number {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--navy);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Arial', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .q-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #374151;
+      padding-top: 3px;
+    }
+
+    /* ── Confidence note ── */
+    .confidence-note {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 6px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .confidence-note .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .confidence-note p {
+      font-family: 'Arial', sans-serif;
+      font-size: 13px;
+      color: #92400E;
+      line-height: 1.6;
+    }
+
+    /* ── NOTES SECTION ── */
+    .notes-section {
+      padding: 36px 48px;
+      background: var(--warm);
+      border-top: 1px solid var(--border);
+    }
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .notes-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--warm-border);
+    }
+    .notes-title {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .notes-hint {
+      font-family: 'Arial', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    #analyst-notes {
+      width: 100%;
+      min-height: 160px;
+      padding: 16px 18px;
+      border: 1px solid #FCD34D;
+      border-radius: 6px;
+      font-family: 'Georgia', serif;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text);
+      background: #FFFDF5;
+      resize: vertical;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    #analyst-notes:focus {
+      border-color: var(--warm-border);
+      box-shadow: 0 0 0 3px rgba(245,158,11,.12);
+    }
+    #analyst-notes::placeholder { color: #D4A843; }
+    .notes-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    #save-btn {
+      background: var(--warm-border);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      font-family: 'Arial', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    #save-btn:hover { background: #D97706; }
+    #save-status {
+      font-family: 'Arial', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      transition: color .3s;
+    }
+    #save-status.saved { color: var(--green); font-weight: 600; }
+
+    /* ── Print ── */
+    @media print {
+      header { display: none; }
+      .notes-section { background: white; border: 1px solid #ccc; }
+      #save-btn, .notes-footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ZEUTARA</div>
+  <span class="sep">|</span>
+  <div class="page-title">Intelligence Brief — {{ brief.company_name }}</div>
+  <div class="actions">
+    <a href="/" class="btn">← New Brief</a>
+    <a href="/all" class="btn">All Briefs</a>
+    <button class="btn primary" onclick="window.print()">Print / PDF</button>
+  </div>
+</header>
+
+<div class="page-wrapper">
+
+  <!-- ── Brief Header ── -->
+  <div class="brief-header">
+    <div class="brief-meta">Company Intelligence Brief · Generated {{ brief.generated_at }}</div>
+    <div class="brief-company">{{ brief.company_name }}</div>
+    <div class="brief-subtitle">Pre-call brief prepared by Zeutara · Confidential</div>
+    <div class="brief-tags">
+      {% if brief.industry %}<div class="tag">{{ brief.industry }}</div>{% endif %}
+      {% if brief.stage %}<div class="tag">{{ brief.stage }}</div>{% endif %}
+      {% if brief.headcount %}<div class="tag">{{ brief.headcount }} employees</div>{% endif %}
+      {% if brief.call_date %}<div class="tag">📅 Call: {{ brief.call_date }}</div>{% endif %}
+      {% if brief.signal %}<div class="tag signal">⚡ {{ brief.signal }}</div>{% endif %}
+    </div>
+  </div>
+
+  <!-- ── Content ── -->
+  <div class="content-card">
+
+    <!-- Company Snapshot -->
+    <div class="section">
+      <div class="section-eyebrow">01 · Company Snapshot</div>
+      <h2>What We Know</h2>
+      <p>{{ brief.company_snapshot }}</p>
+    </div>
+
+    <!-- Execution Gap -->
+    <div class="section">
+      <div class="section-eyebrow">02 · Execution Gap Diagnosis</div>
+      <h2>Where They're Likely Breaking</h2>
+      <div class="diagnosis-box">
+        <p>{{ brief.execution_gap_diagnosis }}</p>
+      </div>
+    </div>
+
+    <!-- Zeutara Insight -->
+    <div class="section">
+      <div class="section-eyebrow">03 · Relevant Zeutara Insight</div>
+      <h2>What We've Seen at This Stage</h2>
+      <div class="insight-box">
+        <p>{{ brief.relevant_zeutara_insight }}</p>
+      </div>
+    </div>
+
+    <!-- Diagnostic Questions -->
+    <div class="section">
+      <div class="section-eyebrow">04 · Diagnostic Questions</div>
+      <h2>What We'll Explore on the Call</h2>
+      <ul class="questions-list">
+        {% for q in brief.diagnostic_questions %}
+        <li>
+          <div class="q-number">{{ loop.index }}</div>
+          <div class="q-text">{{ q }}</div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <!-- Confidence Note -->
+    <div class="section">
+      <div class="confidence-note">
+        <div class="icon">⚠️</div>
+        <p><strong>Data confidence:</strong> {{ brief.confidence_note }}</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Analyst Notes ── -->
+  <div class="notes-section" style="border-radius: 0 0 10px 10px; margin-top: 0;">
+    <div class="notes-header">
+      <div>
+        <div class="notes-label">Analyst Notes</div>
+        <div class="notes-title">Your Private Notes</div>
+        <div class="notes-hint">Add context, call prep, red flags, or follow-up ideas. Saved automatically when you click Save.</div>
+      </div>
+    </div>
+
+    <textarea
+      id="analyst-notes"
+      placeholder="e.g. — Founder has a product background, likely not aware of outbound sequencing. Lead with the motion-building angle, not the tooling angle.&#10;— Check if they've worked with any consultants before (potential objection).&#10;— Co-founder is ex-Stripe, might have strong opinions on rev ops tooling."
+    >{{ brief.analyst_notes }}</textarea>
+
+    <div class="notes-footer">
+      <button id="save-btn" onclick="saveNotes()">Save Notes</button>
+      <span id="save-status">Unsaved</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const BRIEF_ID = "{{ brief.id }}";
+
+  async function saveNotes() {
+    const notes = document.getElementById('analyst-notes').value;
+    const statusEl = document.getElementById('save-status');
+    const btn = document.getElementById('save-btn');
+
+    btn.textContent = 'Saving…';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('/save-notes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ brief_id: BRIEF_ID, notes })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        statusEl.textContent = `Saved at ${data.saved_at}`;
+        statusEl.classList.add('saved');
+        setTimeout(() => {
+          statusEl.textContent = 'Saved';
+        }, 3000);
+      } else {
+        statusEl.textContent = 'Save failed — try again';
+        statusEl.style.color = '#DC2626';
+      }
+    } catch (e) {
+      statusEl.textContent = 'Network error';
+      statusEl.style.color = '#DC2626';
+    }
+
+    btn.textContent = 'Save Notes';
+    btn.disabled = false;
+  }
+
+  // Ctrl+S / Cmd+S shortcut
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      e.preventDefault();
+      saveNotes();
+    }
+  });
+
+  // Warn before leaving with unsaved notes
+  let initialNotes = document.getElementById('analyst-notes').value;
+  window.addEventListener('beforeunload', function(e) {
+    const current = document.getElementById('analyst-notes').value;
+    if (current !== initialNotes && document.getElementById('save-status').textContent.includes('Unsaved')) {
+      e.preventDefault();
+    }
+  });
+  document.getElementById('analyst-notes').addEventListener('input', function() {
+    document.getElementById('save-status').textContent = 'Unsaved';
+    document.getElementById('save-status').classList.remove('saved');
+    document.getElementById('save-status').style.color = '';
+  });
+</script>
+
+</body>
+</html>

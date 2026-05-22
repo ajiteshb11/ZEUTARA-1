@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Briefs | Zeutara</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1B3A5C; --blue: #2E5F8A; --accent: #3B82F6;
+      --text: #1A1A2E; --muted: #64748B; --border: #E2E8F0;
+      --bg: #F8FAFC; --white: #FFFFFF;
+    }
+    body { font-family: 'Georgia', serif; background: var(--bg); color: var(--text); }
+    header {
+      background: var(--navy); padding: 16px 48px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    header .logo { color: white; font-size: 18px; font-weight: 700; letter-spacing: 3px; font-family: 'Arial', sans-serif; }
+    header .page-title { color: #94A3B8; font-family: 'Arial', sans-serif; font-size: 13px; }
+    header .btn {
+      margin-left: auto; color: #94A3B8; text-decoration: none;
+      font-family: 'Arial', sans-serif; font-size: 12px; font-weight: 600;
+      padding: 6px 14px; border: 1px solid #334155; border-radius: 4px;
+      background: var(--accent); border-color: var(--accent); color: white;
+    }
+    .container { max-width: 860px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font-size: 28px; font-weight: 400; color: var(--navy); margin-bottom: 8px; }
+    .subtitle { font-family: 'Arial', sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 36px; }
+    .empty {
+      background: var(--white); border: 1px solid var(--border); border-radius: 8px;
+      padding: 64px; text-align: center;
+    }
+    .empty p { font-family: 'Arial', sans-serif; font-size: 15px; color: var(--muted); margin-bottom: 20px; }
+    .empty a {
+      background: var(--navy); color: white; text-decoration: none;
+      padding: 12px 28px; border-radius: 5px; font-family: 'Arial', sans-serif; font-size: 14px;
+    }
+    .brief-grid { display: flex; flex-direction: column; gap: 12px; }
+    .brief-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 8px;
+      padding: 24px 28px; display: flex; align-items: center; gap: 20px;
+      text-decoration: none; color: inherit; transition: box-shadow .2s, border-color .2s;
+    }
+    .brief-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); border-color: var(--accent); }
+    .card-icon {
+      width: 48px; height: 48px; background: linear-gradient(135deg, var(--navy), var(--blue));
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      color: white; font-family: 'Arial', sans-serif; font-size: 18px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .card-body { flex: 1; min-width: 0; }
+    .card-company { font-size: 18px; color: var(--navy); margin-bottom: 4px; }
+    .card-meta { font-family: 'Arial', sans-serif; font-size: 12px; color: var(--muted); }
+    .card-tags { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-tag {
+      font-family: 'Arial', sans-serif; font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 10px; background: #EFF6FF;
+      color: #1D4ED8; border: 1px solid #BFDBFE;
+    }
+    .card-arrow { color: var(--muted); font-size: 20px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">ZEUTARA</div>
+  <span style="color:#334155">|</span>
+  <div class="page-title">All Briefs</div>
+  <a href="/" class="btn">+ New Brief</a>
+</header>
+<div class="container">
+  <h1>Generated Briefs</h1>
+  <p class="subtitle">{{ briefs|length }} brief{{ 's' if briefs|length != 1 else '' }} generated this session. Briefs reset on server restart.</p>
+
+  {% if not briefs %}
+  <div class="empty">
+    <p>No briefs generated yet.</p>
+    <a href="/">Generate your first brief →</a>
+  </div>
+  {% else %}
+  <div class="brief-grid">
+    {% for brief in briefs|reverse %}
+    <a class="brief-card" href="/brief/{{ brief.id }}">
+      <div class="card-icon">{{ brief.company_name[0].upper() }}</div>
+      <div class="card-body">
+        <div class="card-company">{{ brief.company_name }}</div>
+        <div class="card-meta">Generated {{ brief.generated_at }} · Brief ID: {{ brief.id }}</div>
+        <div class="card-tags">
+          {% if brief.stage %}<span class="mini-tag">{{ brief.stage }}</span>{% endif %}
+          {% if brief.industry %}<span class="mini-tag">{{ brief.industry }}</span>{% endif %}
+          {% if brief.headcount %}<span class="mini-tag">{{ brief.headcount }} employees</span>{% endif %}
+          {% if brief.analyst_notes %}<span class="mini-tag" style="background:#F0FDF4;color:#166534;border-color:#BBF7D0;">✓ Notes added</span>{% endif %}
+        </div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+</body>
+</html>
